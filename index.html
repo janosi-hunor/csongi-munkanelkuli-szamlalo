@@ -2,7 +2,7 @@
 <html lang="hu">
 <head>
   <meta charset="UTF-8">
-  <title>Csongi számláló</title>
+  <title>Csongi munkanélküli</title>
   <style>
     body {
       margin: 0;
@@ -10,7 +10,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: linear-gradient(135deg, #1e1e2f, #3a3a6a);
+      background: linear-gradient(135deg, #053214, #aaceb9);
       font-family: Arial, sans-serif;
       color: white;
       text-align: center;
@@ -40,17 +40,26 @@
       font-size: 0.9rem;
       opacity: 0.6;
     }
+
+    .avatar {
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 20px;
+      border: 3px solid rgba(255,255,255,0.3);
+    }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>⏳ Állapot</h1>
+    <img src="csongi.jpg" alt="Csongi" class="avatar">
+    <h1>Csongi munkanélküli ennyi ideje:</h1>
     <div class="counter" id="counter"></div>
-    <div class="small">Frissül minden másodpercben</div>
   </div>
 
   <script>
-    const startDate = new Date(2023, 6, 11, 0, 0, 0);
+    const startDate = new Date(2023, 6, 11, 12, 0, 0);
 
     function updateCounter() {
       const now = new Date();
@@ -59,9 +68,9 @@
       let months = now.getMonth() - startDate.getMonth();
       let days = now.getDate() - startDate.getDate();
 
-      let hours = now.getHours();
-      let minutes = now.getMinutes();
-      let seconds = now.getSeconds();
+      let hours = now.getHours() - startDate.getHours();
+      let minutes = now.getMinutes() - startDate.getMinutes();
+      let seconds = now.getSeconds() - startDate.getSeconds();
 
       if (seconds < 0) {
         seconds += 60;
@@ -90,7 +99,7 @@
       }
 
       document.getElementById("counter").innerText =
-        `Csongi munkanélküli:\n${years} éve, ${months} hónapja, ${days} napja\n${hours} óra, ${minutes} perc, ${seconds} másodperc`;
+        `${years} év ${months} hónap ${days} nap\n${hours} óra ${minutes} perc ${seconds} másodperc`;
     }
 
     updateCounter();
