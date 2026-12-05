@@ -30,6 +30,10 @@
       color: white;
       text-align: center;
       padding: 24px 12px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      cursor: pointer;
     }
 
     .card {
@@ -96,6 +100,38 @@
       background: var(--intern);
       opacity: 0;
       animation: pop 0.01s steps(1) forwards;
+    }
+
+    .uni {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      background:
+        repeating-linear-gradient(90deg, #3fbf6a 0 8px, #2f9e5b 8px 16px);
+      z-index: 1;
+    }
+
+    .cap {
+      position: absolute;
+      left: 2px;
+      bottom: 32px;
+      z-index: 2;
+    }
+
+    .cap svg {
+      display: block;
+      width: 30px;
+      height: 24px;
+      shape-rendering: crispEdges;
+      filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff)
+              drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff);
+    }
+
+    .hop.jump { animation: jump 0.5s steps(8); }
+
+    @keyframes jump {
+      0%   { transform: translateY(0); }
+      50%  { transform: translateY(-28px); }
+      100% { transform: translateY(0); }
     }
 
     .break {
@@ -183,7 +219,7 @@
       white-space: nowrap;
     }
 
-    .labels .l-start { left: 0; text-align: left; color: #ffb3ad; }
+    .labels .l-start { left: 0; text-align: left; color: #8ff0b0; }
     .labels .l-intern { transform: translateX(-50%); color: var(--intern); }
     .labels .l-end { right: 0; text-align: right; color: #8ff0b0; }
 
@@ -218,20 +254,26 @@
     <section class="timeline" aria-label="Idővonal">
       <div class="track-wrap">
         <div class="walker" id="walker">
-          <div class="bubble" id="bubble">MA</div>
-          <svg id="hero" viewBox="0 0 10 14" aria-hidden="true"></svg>
+          <div class="hop" id="hop">
+            <div class="bubble" id="bubble">MA</div>
+            <svg id="hero" viewBox="0 0 10 14" aria-hidden="true"></svg>
+          </div>
+        </div>
+        <div class="cap" id="cap" aria-hidden="true">
+          <svg id="capsvg" viewBox="0 0 10 8"></svg>
         </div>
         <div class="flag" aria-hidden="true">
           <svg id="flag" viewBox="0 0 10 16"></svg>
         </div>
         <div class="track">
           <div class="fill" id="fill"></div>
+          <div class="uni" id="uni"></div>
           <div class="intern" id="intern"></div>
           <div class="break" id="break"></div>
         </div>
       </div>
       <div class="labels">
-        <div class="l-start">2023.07.11<br>Munkanélküli</div>
+        <div class="l-start">Sapientia EMTE<br>2023.07.11</div>
         <div class="l-intern" id="l-intern">2026.07<br>Gyakornok</div>
         <div class="l-end">2027.01.11<br>Első munkanap</div>
       </div>
@@ -249,7 +291,7 @@
     const palette = {
       H: '#3b2416', S: '#f2c19b', E: '#111', C: '#f28b8b',
       T: '#2f9e5b', P: '#2c4f8f', B: '#222', W: '#fff',
-      K: '#ddd', R: '#e8463c', Y: '#f4c542'
+      K: '#ddd', R: '#e8463c', Y: '#f4c542', N: '#1c2340', G: '#3a4570'
     };
 
     function draw(rows, cls) {
@@ -289,13 +331,26 @@
     document.getElementById('flag').innerHTML =
       draw(pole) + draw(flagA, 'w1') + draw(flagB, 'w2');
 
+    document.getElementById('capsvg').innerHTML = draw([
+      '....GG....',
+      '..GNNNNG..',
+      'GNNNNNNNNG',
+      '..NNNNNN.Y',
+      '...NNNN..Y',
+      '...NNNN.YY',
+      '........YY',
+      '..........'
+    ]);
+
     // ---------- timeline positions ----------
     // The long stretch before the internship is squeezed into the first 30%,
     // so the last few months (where the action is) get room to breathe.
-    const SPLIT = 30;
+    const UNI = 7;    // green university block at the very start
+    const SPLIT = 32;
     function pos(d) {
       let p;
-      if (d <= internStart) p = SPLIT * (d - startDate) / (internStart - startDate);
+      if (d <= startDate) p = UNI;
+      else if (d <= internStart) p = UNI + (SPLIT - UNI) * (d - startDate) / (internStart - startDate);
       else p = SPLIT + (100 - SPLIT) * (d - internStart) / (jobDate - internStart);
       return Math.max(0, Math.min(100, p));
     }
@@ -310,7 +365,8 @@
     intern.style.width = (iR - iL) + '%';
     intern.style.animationDelay = (2.4 * iR / Math.max(todayPos, 1)) + 's';
     document.getElementById('l-intern').style.left = ((iL + iR) / 2) + '%';
-    document.getElementById('break').style.left = (SPLIT / 2) + '%';
+    document.getElementById('break').style.left = ((UNI + SPLIT) / 2) + '%';
+    document.getElementById('uni').style.width = UNI + '%';
 
     const fill = document.getElementById('fill');
     fill.style.setProperty('--to', todayPos + '%');
@@ -319,6 +375,14 @@
     requestAnimationFrame(() => requestAnimationFrame(() => {
       walker.style.left = todayPos + '%';
     }));
+
+    // tap / click anywhere: jump!
+    const hop = document.getElementById('hop');
+    document.addEventListener('pointerdown', () => {
+      hop.classList.remove('jump');
+      void hop.offsetWidth;   // restart the animation
+      hop.classList.add('jump');
+    });
 
     // ---------- texts ----------
     const countdown = document.getElementById('countdown');
