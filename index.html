@@ -113,17 +113,18 @@
     .cap {
       position: absolute;
       left: 2px;
-      bottom: 32px;
+      bottom: 30px;
       z-index: 2;
     }
 
-    .cap svg {
+    .cap img {
       display: block;
-      width: 30px;
-      height: 24px;
-      shape-rendering: crispEdges;
-      filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff)
-              drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff);
+      height: 38px;
+      width: auto;
+      background: #fff;
+      padding: 3px 4px;
+      box-sizing: content-box;
+      box-shadow: 0 0 0 3px var(--ink);
     }
 
     .hop.jump { animation: jump 0.5s steps(8); }
@@ -260,7 +261,7 @@
           </div>
         </div>
         <div class="cap" id="cap" aria-hidden="true">
-          <svg id="capsvg" viewBox="0 0 10 8"></svg>
+          <img src="logo.png" alt="">
         </div>
         <div class="flag" aria-hidden="true">
           <svg id="flag" viewBox="0 0 10 16"></svg>
@@ -273,7 +274,7 @@
         </div>
       </div>
       <div class="labels">
-        <div class="l-start">Sapientia EMTE<br>2023.07.11</div>
+        <div class="l-start">2023.07.11<br>Diploma</div>
         <div class="l-intern" id="l-intern">2026.07<br>Gyakornok</div>
         <div class="l-end">2027.01.11<br>Első munkanap</div>
       </div>
@@ -330,17 +331,6 @@
     const flagB = ['', '.RRRRR....', '.RRRRRR...', '.RRRRRRR..', '.RRRRRR...'];
     document.getElementById('flag').innerHTML =
       draw(pole) + draw(flagA, 'w1') + draw(flagB, 'w2');
-
-    document.getElementById('capsvg').innerHTML = draw([
-      '....GG....',
-      '..GNNNNG..',
-      'GNNNNNNNNG',
-      '..NNNNNN.Y',
-      '...NNNN..Y',
-      '...NNNN.YY',
-      '........YY',
-      '..........'
-    ]);
 
     // ---------- timeline positions ----------
     // The long stretch before the internship is squeezed into the first 30%,
