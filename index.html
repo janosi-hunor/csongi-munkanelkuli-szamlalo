@@ -2,108 +2,364 @@
 <html lang="hu">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Csongi munkanélküli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --ink: #0b1f12;
+      --unemp: #d9534a;
+      --unemp-dark: #a8362f;
+      --intern: #f4c542;
+      --empty: #123322;
+      --card: #0e3a1f;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      height: 100vh;
+      min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
       background: linear-gradient(135deg, #053214, #aaceb9);
-      font-family: Arial, sans-serif;
+      font-family: 'Press Start 2P', monospace;
       color: white;
       text-align: center;
+      padding: 24px 12px;
     }
 
     .card {
-      background: rgba(255,255,255,0.08);
-      backdrop-filter: blur(10px);
-      padding: 40px 60px;
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    }
-
-    h1 {
-      font-size: 2rem;
-      margin-bottom: 20px;
-      opacity: 0.8;
-    }
-
-    .counter {
-      font-size: 2.5rem;
-      font-weight: bold;
-    }
-
-    .small {
-      margin-top: 15px;
-      font-size: 0.9rem;
-      opacity: 0.6;
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      padding: 32px 22px 28px;
+      border: 4px solid #fff;
+      box-shadow: 0 0 0 4px var(--ink), 10px 10px 0 4px rgba(0,0,0,0.35);
     }
 
     .avatar {
-      width: 250px;
-      height: 250px;
-      border-radius: 50%;
+      width: 150px;
+      height: 150px;
       object-fit: cover;
-      margin-bottom: 20px;
-      border: 3px solid rgba(255,255,255,0.3);
+      margin-bottom: 22px;
+      border: 4px solid #fff;
+      box-shadow: 0 0 0 4px var(--ink);
+      image-rendering: pixelated;
+    }
+
+    h1 {
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 0 0 14px;
+      opacity: 0.9;
+    }
+
+    .counter {
+      font-size: 12px;
+      line-height: 2.1;
+    }
+
+    /* ---------- timeline ---------- */
+    .timeline { margin-top: 34px; }
+
+    .track-wrap {
+      position: relative;
+      padding-top: 64px;
+      margin: 0 6px;
+    }
+
+    .track {
+      position: relative;
+      height: 22px;
+      background:
+        repeating-linear-gradient(90deg, var(--empty) 0 8px, #1b4630 8px 16px);
+      border: 4px solid #fff;
+      box-shadow: 0 0 0 4px var(--ink);
+    }
+
+    .fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 0;
+      background:
+        repeating-linear-gradient(90deg, var(--unemp) 0 8px, var(--unemp-dark) 8px 16px);
+      animation: grow 2.4s steps(24) forwards;
+    }
+
+    .intern {
+      position: absolute;
+      top: 0; bottom: 0;
+      background: var(--intern);
+      opacity: 0;
+      animation: pop 0.01s steps(1) forwards;
+    }
+
+    .break {
+      position: absolute;
+      top: -10px; bottom: -10px;
+      width: 10px;
+      background: var(--card);
+      border-left: 3px solid #fff;
+      border-right: 3px solid #fff;
+      transform: translateX(-50%) skewX(-20deg);
+      z-index: 2;
+    }
+
+    @keyframes grow { to { width: var(--to); } }
+    @keyframes pop { to { opacity: 1; } }
+
+    /* walker */
+    .walker {
+      position: absolute;
+      bottom: 30px;
+      left: 0;
+      transform: translateX(-50%);
+      transition: left 2.4s linear;
+      z-index: 3;
+    }
+
+    .walker svg {
+      display: block;
+      width: 30px;
+      height: 42px;
+      shape-rendering: crispEdges;
+      animation: bob 0.4s steps(1) infinite;
+    }
+
+    .walker .f1 { animation: frameA 0.4s steps(1) infinite; }
+    .walker .f2 { animation: frameB 0.4s steps(1) infinite; }
+
+    @keyframes frameA { 0% { opacity: 1; } 50% { opacity: 0; } }
+    @keyframes frameB { 0% { opacity: 0; } 50% { opacity: 1; } }
+    @keyframes bob { 0% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+
+    .bubble {
+      font-size: 8px;
+      background: #fff;
+      color: var(--ink);
+      padding: 4px 5px 3px;
+      margin: 0 auto 4px;
+      width: max-content;
+      box-shadow: 0 0 0 2px var(--ink);
+      animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    /* goal flag */
+    .flag {
+      position: absolute;
+      right: -6px;
+      bottom: 30px;
+      z-index: 2;
+    }
+
+    .flag svg {
+      display: block;
+      width: 30px;
+      height: 48px;
+      shape-rendering: crispEdges;
+    }
+
+    .flag .w1 { animation: frameA 0.6s steps(1) infinite; }
+    .flag .w2 { animation: frameB 0.6s steps(1) infinite; }
+
+    /* labels */
+    .labels {
+      position: relative;
+      height: 52px;
+      margin: 14px 6px 0;
+      font-size: 7px;
+      line-height: 1.8;
+    }
+
+    .labels div {
+      position: absolute;
+      top: 0;
+      white-space: nowrap;
+    }
+
+    .labels .l-start { left: 0; text-align: left; color: #ffb3ad; }
+    .labels .l-intern { transform: translateX(-50%); color: var(--intern); }
+    .labels .l-end { right: 0; text-align: right; color: #8ff0b0; }
+
+    .countdown {
+      margin: 6px 0 0;
+      font-size: 11px;
+      line-height: 1.9;
+      color: var(--intern);
+    }
+
+    @media (min-width: 560px) {
+      h1 { font-size: 16px; }
+      .counter { font-size: 14px; }
+      .labels { font-size: 9px; }
+      .countdown { font-size: 13px; }
+      .avatar { width: 200px; height: 200px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .fill { width: var(--to); }
+      .intern { opacity: 1; }
     }
   </style>
 </head>
 <body>
   <div class="card">
     <img src="csongi.jpg" alt="Csongi" class="avatar">
-    <h1>Csongi munkanélküli ennyi ideje:</h1>
+    <h1 id="title">Csongi munkanélküli ennyi ideje:</h1>
     <div class="counter" id="counter"></div>
+
+    <section class="timeline" aria-label="Idővonal">
+      <div class="track-wrap">
+        <div class="walker" id="walker">
+          <div class="bubble" id="bubble">MA</div>
+          <svg id="hero" viewBox="0 0 10 14" aria-hidden="true"></svg>
+        </div>
+        <div class="flag" aria-hidden="true">
+          <svg id="flag" viewBox="0 0 10 16"></svg>
+        </div>
+        <div class="track">
+          <div class="fill" id="fill"></div>
+          <div class="intern" id="intern"></div>
+          <div class="break" id="break"></div>
+        </div>
+      </div>
+      <div class="labels">
+        <div class="l-start">2023.07.11<br>Munkanélküli</div>
+        <div class="l-intern" id="l-intern">2026.07<br>Gyakornok</div>
+        <div class="l-end">2027.01.11<br>Első munkanap</div>
+      </div>
+      <p class="countdown" id="countdown"></p>
+    </section>
   </div>
 
   <script>
-    const startDate = new Date(2023, 6, 11, 12, 0, 0);
+    const startDate   = new Date(2023, 6, 11, 12, 0, 0);
+    const internStart = new Date(2026, 6, 1);
+    const internEnd   = new Date(2026, 7, 1);
+    const jobDate     = new Date(2027, 0, 11, 0, 0, 0);
 
+    // ---------- pixel art ----------
+    const palette = {
+      H: '#3b2416', S: '#f2c19b', E: '#111', C: '#f28b8b',
+      T: '#2f9e5b', P: '#2c4f8f', B: '#222', W: '#fff',
+      K: '#ddd', R: '#e8463c', Y: '#f4c542'
+    };
+
+    function draw(rows, cls) {
+      let out = `<g class="${cls || ''}">`;
+      rows.forEach((row, y) => {
+        [...row].forEach((ch, x) => {
+          if (palette[ch]) out += `<rect x="${x}" y="${y}" width="1" height="1" fill="${palette[ch]}"/>`;
+        });
+      });
+      return out + '</g>';
+    }
+
+    const body = [
+      '...HHHH...',
+      '..HHHHHH..',
+      '..HSSSSH..',
+      '..SESSES..',
+      '..CSSSSC..',
+      '...SSSS...',
+      '..TTTTTT..',
+      '.STTTTTTS.',
+      '.STTTTTTS.',
+      '..PPPPPP..'
+    ];
+    const legsA = ['..PP..PP..', '.PP....PP.', '.BB....BB.', '..........'];
+    const legsB = ['...PPPP...', '...PPPP...', '...BBBB...', '..........'];
+
+    document.getElementById('hero').innerHTML =
+      draw(body) +
+      draw(['', '', '', '', '', '', '', '', '', ''].concat(legsA), 'f1') +
+      draw(['', '', '', '', '', '', '', '', '', ''].concat(legsB), 'f2');
+
+    const pole = Array(16).fill('.W........');
+    pole[0] = 'YY........';
+    const flagA = ['', '.RRRRRR...', '.RRRRRRR..', '.RRRRRR...', '.RRRRR....'];
+    const flagB = ['', '.RRRRR....', '.RRRRRR...', '.RRRRRRR..', '.RRRRRR...'];
+    document.getElementById('flag').innerHTML =
+      draw(pole) + draw(flagA, 'w1') + draw(flagB, 'w2');
+
+    // ---------- timeline positions ----------
+    // The long stretch before the internship is squeezed into the first 30%,
+    // so the last few months (where the action is) get room to breathe.
+    const SPLIT = 30;
+    function pos(d) {
+      let p;
+      if (d <= internStart) p = SPLIT * (d - startDate) / (internStart - startDate);
+      else p = SPLIT + (100 - SPLIT) * (d - internStart) / (jobDate - internStart);
+      return Math.max(0, Math.min(100, p));
+    }
+
+    const now = new Date();
+    const working = now >= jobDate;
+    const todayPos = pos(now);
+
+    const intern = document.getElementById('intern');
+    const iL = pos(internStart), iR = pos(internEnd);
+    intern.style.left = iL + '%';
+    intern.style.width = (iR - iL) + '%';
+    intern.style.animationDelay = (2.4 * iR / Math.max(todayPos, 1)) + 's';
+    document.getElementById('l-intern').style.left = ((iL + iR) / 2) + '%';
+    document.getElementById('break').style.left = (SPLIT / 2) + '%';
+
+    const fill = document.getElementById('fill');
+    fill.style.setProperty('--to', todayPos + '%');
+
+    const walker = document.getElementById('walker');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      walker.style.left = todayPos + '%';
+    }));
+
+    // ---------- texts ----------
+    const countdown = document.getElementById('countdown');
+    if (working) {
+      document.getElementById('title').textContent = 'Csongi munkanélküli volt:';
+      document.getElementById('bubble').textContent = 'MELÓ!';
+      countdown.textContent = 'Csongi dolgozik! GG!';
+    } else {
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const days = Math.round((jobDate - today) / 86400000);
+      countdown.innerHTML = days === 1
+        ? 'Holnap kezd!'
+        : `Még ${days} nap<br>az első munkanapig!`;
+    }
+
+    // ---------- counter ----------
     function updateCounter() {
-      const now = new Date();
+      const end = working ? jobDate : new Date();
 
-      let years = now.getFullYear() - startDate.getFullYear();
-      let months = now.getMonth() - startDate.getMonth();
-      let days = now.getDate() - startDate.getDate();
+      let years = end.getFullYear() - startDate.getFullYear();
+      let months = end.getMonth() - startDate.getMonth();
+      let days = end.getDate() - startDate.getDate();
+      let hours = end.getHours() - startDate.getHours();
+      let minutes = end.getMinutes() - startDate.getMinutes();
+      let seconds = end.getSeconds() - startDate.getSeconds();
 
-      let hours = now.getHours() - startDate.getHours();
-      let minutes = now.getMinutes() - startDate.getMinutes();
-      let seconds = now.getSeconds() - startDate.getSeconds();
-
-      if (seconds < 0) {
-        seconds += 60;
-        minutes--;
-      }
-
-      if (minutes < 0) {
-        minutes += 60;
-        hours--;
-      }
-
-      if (hours < 0) {
-        hours += 24;
-        days--;
-      }
-
+      if (seconds < 0) { seconds += 60; minutes--; }
+      if (minutes < 0) { minutes += 60; hours--; }
+      if (hours < 0) { hours += 24; days--; }
       if (days < 0) {
         months--;
-        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
-        days += prevMonth.getDate();
+        days += new Date(end.getFullYear(), end.getMonth(), 0).getDate();
       }
+      if (months < 0) { years--; months += 12; }
 
-      if (months < 0) {
-        years--;
-        months += 12;
-      }
-
-      document.getElementById("counter").innerText =
-        `${years} év ${months} hónap ${days} nap\n${hours} óra ${minutes} perc ${seconds} másodperc`;
+      document.getElementById('counter').innerText =
+        `${years} év ${months} hónap ${days} nap\n${hours} óra ${minutes} perc ${seconds} mp`;
     }
 
     updateCounter();
-    setInterval(updateCounter, 1000);
+    if (!working) setInterval(updateCounter, 1000);
   </script>
 </body>
 </html>
